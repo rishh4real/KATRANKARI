@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Search, ShoppingBag, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -65,9 +66,15 @@ export function Header() {
     <>
     <header className={hasOverlayHero ? overlayHeaderClass : "sticky top-0 z-40 border-b border-[#EADAC7] bg-[#FAF4E9] text-[#4D101D] shadow-[0_1px_0_rgba(77,16,29,0.1)]"}>
       <div className="flex h-[72px] w-full items-center gap-4 px-3 sm:px-5 lg:h-[92px] lg:gap-6 lg:px-6 xl:px-8">
-        <Link className="inline-flex w-max flex-none flex-col items-center no-underline" href="/" aria-label="KatranKaari home">
-          <strong className={hasLightHeader ? "border-2 border-foreground px-3 pb-1.5 pt-2 text-base font-black leading-none tracking-[0.04em] sm:text-[1.05rem] lg:px-4 lg:py-2.5 lg:text-[1.22rem]" : "border border-white px-3 pb-1.5 pt-2 text-sm font-black leading-none tracking-[0.06em] sm:text-base lg:px-4 lg:py-2.5 lg:text-[1.22rem]"}>KatranKaari</strong>
-          <small className={`mt-1.5 w-full text-center font-display text-[0.6rem] italic leading-none sm:text-[0.66rem] lg:text-[0.7rem] ${hasLightHeader ? "text-muted" : "text-white/85"}`}>Re-imagining textile waste</small>
+        <Link className="inline-flex w-max flex-none items-center no-underline" href="/" aria-label="KatranKaari home">
+          <Image
+            src="/katrankaari/katrankaari-logo-black.png"
+            alt="KatranKaari — Re-imagining textile waste"
+            width={499}
+            height={118}
+            preload
+            className="h-auto w-[7.5rem] sm:w-[10.5rem] lg:w-[13.5rem]"
+          />
         </Link>
         <div className="ml-auto mr-10 hidden min-w-0 justify-end lg:flex xl:mr-20 2xl:mr-28"><DesktopNavigation pathname={pathname} inverse={!hasLightHeader} shopOpen={shopMenuOpen} onShopOpenChange={setShopMenuOpen} /></div>
         <div className="hidden items-center gap-1 lg:flex xl:ml-2 xl:gap-2">

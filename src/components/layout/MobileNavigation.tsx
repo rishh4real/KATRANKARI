@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -43,7 +44,15 @@ export function MobileNavigation({ open, pathname, onClose }: { open: boolean; p
     <div className="mobile-menu-backdrop fixed inset-0 z-[120] bg-[#2B080F]/55 lg:hidden" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div ref={panelRef} role="dialog" aria-modal="true" aria-label="Mobile navigation" className="mobile-menu-panel ml-auto flex h-dvh w-[75vw] min-w-[18rem] max-w-[22rem] flex-col overflow-y-auto border-l border-[#D7AAA5]/35 bg-[linear-gradient(155deg,#681426_0%,#4D101D_65%,#350811_100%)] px-5 py-5 text-[#FAF4E9] shadow-[-28px_0_46px_rgba(43,8,15,.42)] sm:px-6 sm:py-6">
         <div className="flex items-start justify-between gap-5">
-          <Link className="inline-flex flex-col items-start text-[#FAF4E9]" href="/" onClick={onClose}><strong className="border-2 border-[#FAF4E9] bg-[#FAF4E9] px-2.5 pb-1.5 pt-2 text-base font-black leading-none tracking-[0.04em] text-[#4D101D]">KatranKaari</strong><small className="mt-1 font-display text-[0.64rem] italic text-[#EADAC7]">Re-imagining textile waste</small></Link>
+          <Link className="inline-flex items-center" href="/" aria-label="KatranKaari home" onClick={onClose}>
+            <Image
+              src="/katrankaari/katrankaari-logo-black.png"
+              alt="KatranKaari — Re-imagining textile waste"
+              width={499}
+              height={118}
+              className="h-auto w-[11.5rem] invert"
+            />
+          </Link>
           <button className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center text-[#FAF4E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF4E9]" type="button" aria-label="Close menu" onClick={onClose}>
             <span className="mobile-menu-close-line mobile-menu-close-line-top" aria-hidden="true" />
             <span className="mobile-menu-close-line mobile-menu-close-line-middle" aria-hidden="true" />

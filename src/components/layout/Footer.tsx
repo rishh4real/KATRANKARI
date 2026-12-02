@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { footerNavigation } from "@/data/navigation";
@@ -11,7 +12,15 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-b border-dashed border-[#C69288]/65 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pb-8">
           <div>
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#E0BFC0]">Made from what remains</p>
-            <h2 className="mt-2 font-sans text-[clamp(2.1rem,5vw,5rem)] font-black leading-none tracking-[0.04em] text-[#F8EBDC]">KATRANKAARI</h2>
+            <Link href="/" aria-label="KatranKaari home" className="mt-3 inline-flex">
+              <Image
+                src="/katrankaari/katrankaari-logo-black.png"
+                alt="KatranKaari — Re-imagining textile waste"
+                width={499}
+                height={118}
+                className="h-auto w-[min(21rem,75vw)] invert"
+              />
+            </Link>
           </div>
           <Link href="/contact" className="group inline-flex min-h-10 items-center gap-2 self-start border-b border-[#F2E2D7] pb-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[#F8EBDC] transition-colors hover:text-[#E0BFC0] sm:self-auto">
             Start a conversation <ArrowUpRight aria-hidden="true" size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
