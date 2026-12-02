@@ -26,7 +26,7 @@ const navigation = [
 ];
 
 function navigationClass(inverse: boolean, active: boolean) {
-  return `inline-flex min-h-10 items-center whitespace-nowrap text-[9px] font-extrabold uppercase tracking-[0.1em] underline-offset-[5px] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:text-[10px] ${inverse ? "text-white decoration-white" : "text-foreground decoration-[#7A1424]"} ${active ? "underline" : ""}`;
+  return `inline-flex min-h-10 items-center whitespace-nowrap text-[11px] font-extrabold uppercase tracking-[0.11em] underline-offset-[5px] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:text-xs ${inverse ? "text-white decoration-white" : "text-foreground decoration-[#7A1424]"} ${active ? "underline" : ""}`;
 }
 
 export function DesktopNavigation({ pathname, inverse = false, shopOpen, onShopOpenChange }: { pathname: string; inverse?: boolean; shopOpen: boolean; onShopOpenChange: (open: boolean) => void }) {
@@ -47,7 +47,7 @@ export function DesktopNavigation({ pathname, inverse = false, shopOpen, onShopO
 
   return (
     <nav aria-label="Primary navigation" className="hidden lg:block">
-      <ul className="flex items-center gap-4 xl:gap-6">
+      <ul className="flex items-center gap-6 xl:gap-9">
         <li onMouseEnter={openShopMenu} onMouseLeave={closeShopMenu} onFocus={openShopMenu} onBlur={closeShopMenu}>
           <Link className={navigationClass(inverse, shopActive)} aria-current={shopActive ? "page" : undefined} href="/shop">Shop</Link>
           <div className={`fixed inset-x-0 top-[92px] z-50 border-t border-black/10 bg-background px-10 py-9 text-foreground shadow-[0_20px_42px_rgba(0,0,0,0.14)] transition duration-200 xl:px-16 ${shopOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`} onMouseEnter={openShopMenu} onMouseLeave={closeShopMenu}>

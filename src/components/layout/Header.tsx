@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search, ShoppingBag, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { MobileNavigation } from "./MobileNavigation";
@@ -20,48 +20,15 @@ export function Header() {
     "/education": "education-hero",
     "/impact": "impact-hero",
   };
-  const heroId = overlayHeroIds[pathname];
-  const hasOverlayHero = Boolean(heroId);
+  const hasOverlayHero = Boolean(overlayHeroIds[pathname]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
-  const [showScrolledHeader, setShowScrolledHeader] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const { cart, ready } = useCart();
 
-  useEffect(() => {
-    if (!heroId) return;
-
-    let previousScrollY = window.scrollY;
-    let upwardScrollDistance = 0;
-    const updateHeader = () => {
-      const currentScrollY = window.scrollY;
-      const hero = document.getElementById(heroId);
-      const isPastHero = hero ? hero.getBoundingClientRect().bottom <= -48 : currentScrollY >= window.innerHeight + 48;
-      const scrollDistance = currentScrollY - previousScrollY;
-      setPastHero(isPastHero);
-      if (!isPastHero) {
-        upwardScrollDistance = 0;
-        setShowScrolledHeader(false);
-      } else if (scrollDistance > 0) {
-        upwardScrollDistance = 0;
-        setShowScrolledHeader(false);
-      } else if (scrollDistance < 0) {
-        upwardScrollDistance += Math.abs(scrollDistance);
-        setShowScrolledHeader(upwardScrollDistance >= 32);
-      }
-      previousScrollY = currentScrollY;
-    };
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
-  }, [heroId]);
-
   // Keep the same cream navigation treatment on every route, including home.
   const hasLightHeader = true;
-  const overlayHeaderClass = pastHero
-    ? `fixed inset-x-0 top-0 z-40 border-b border-[#EADAC7] bg-[#FAF4E9] text-[#4D101D] shadow-[0_1px_0_rgba(77,16,29,0.1)] transition-transform duration-300 ${showScrolledHeader ? "translate-y-0" : "-translate-y-full"}`
-    : "absolute inset-x-0 top-0 z-40 border-b border-[#EADAC7] bg-[#FAF4E9] text-[#4D101D] shadow-[0_1px_0_rgba(77,16,29,0.1)]";
+  const overlayHeaderClass = "fixed inset-x-0 top-0 z-40 border-b border-[#EADAC7] bg-[#FAF4E9] text-[#4D101D] shadow-[0_1px_0_rgba(77,16,29,0.1)]";
   return (
     <>
     <header className={hasOverlayHero ? overlayHeaderClass : "sticky top-0 z-40 border-b border-[#EADAC7] bg-[#FAF4E9] text-[#4D101D] shadow-[0_1px_0_rgba(77,16,29,0.1)]"}>
