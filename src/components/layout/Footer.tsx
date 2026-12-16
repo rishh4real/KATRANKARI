@@ -1,14 +1,20 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { footerNavigation } from "@/data/navigation";
 import { siteConfig } from "@/config/site";
 import { Container } from "./Container";
+import { HomeFooterBackdrop } from "./HomeFooterBackdrop";
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-[#4A0613] bg-[#580716] text-[#F8EBDC]">
-      <Container className="py-7 sm:py-12 lg:py-14">
+    <footer className="relative isolate overflow-hidden border-t border-[#4A0613] bg-[#580716] text-[#F8EBDC]">
+      <Suspense fallback={null}>
+        <HomeFooterBackdrop />
+      </Suspense>
+
+      <Container className="relative z-10 py-7 sm:py-12 lg:py-14">
         <div className="flex flex-col gap-4 border-b border-dashed border-[#C69288]/65 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pb-8">
           <div>
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#E0BFC0]">Made from what remains</p>
@@ -64,7 +70,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="border-t border-[#C69288]/45">
+      <div className="relative z-10 border-t border-[#C69288]/45">
         <Container className="flex flex-col gap-3 py-4 text-xs text-[#E0BFC0] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} KatranKaari. All rights reserved.</span>
           <span className="flex items-center gap-2 text-[#F2E2D7]"><span className="w-7 border-t border-dashed border-[#C69288]" aria-hidden="true" /> Reimagining textile waste</span>
