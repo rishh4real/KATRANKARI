@@ -32,6 +32,37 @@ const processSteps = [
   },
 ];
 
+const artisanProfiles = [
+  {
+    name: "Jadeja",
+    role: "Katran Specialist",
+    image: "/katrankaari/artisans/jadeja-katran-specialist.webp",
+    position: "object-[center_28%]",
+    cardStyle: "-rotate-2",
+  },
+  {
+    name: "Dharmishtha Joshi",
+    role: "KK In-charge",
+    image: "/katrankaari/artisans/dharmishtha-joshi-kk-incharge.webp",
+    position: "object-[center_30%]",
+    cardStyle: "translate-y-3 rotate-2 sm:translate-y-4",
+  },
+  {
+    name: "Nisha Bhalsod",
+    role: "Crochet Specialist",
+    image: "/katrankaari/artisans/nisha-bhalsod-crochet-specialist.webp",
+    position: "object-top",
+    cardStyle: "-rotate-1",
+  },
+  {
+    name: "Komal Pankhaniya",
+    role: "KK Craftswoman",
+    image: "/katrankaari/artisans/komal-pankhaniya-kk-craftswomen.webp",
+    position: "object-[center_26%]",
+    cardStyle: "translate-y-2 rotate-2 sm:translate-y-3",
+  },
+] as const;
+
 const foundationItems: FoundationItem[] = [
   { number: "01", title: "Project Swachh Halar", role: "Our Foundation", description: "A community-driven initiative promoting responsible waste management, resource recovery and circularity.", icon: "sustainability" },
   { number: "02", title: "Nayara Energy", role: "CSR Initiative", description: "Supporting sustainable development and community empowerment through Project Swachh Halar.", icon: "collaboration" },
@@ -128,7 +159,7 @@ export default function AboutPage() {
       <ScrollReveal>
       <section id="artisan-stories" className="relative overflow-hidden bg-[#651421] py-9 text-[#fff8ed] shadow-[inset_0_1px_rgba(255,255,255,0.06),inset_0_-1px_rgba(20,0,4,0.25)] sm:py-10 lg:py-12">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_15%,rgba(255,255,255,0.08),transparent_35%),linear-gradient(120deg,transparent_0%,rgba(45,0,9,0.2)_100%)]" aria-hidden="true" />
-        <Container className="relative z-10 grid items-center gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-10">
+        <Container className="relative z-10 grid items-center gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:gap-10">
           <div className="max-w-xl">
             <p className="mb-3 text-[0.68rem] font-extrabold uppercase tracking-[0.26em] text-[#f4c8b6]">The hands behind every stitch</p>
             <h2 className="font-display text-4xl font-semibold leading-[0.94] tracking-[-0.03em] sm:text-5xl">Meet Our Artisans</h2>
@@ -138,16 +169,25 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-3 items-center gap-2 py-3 sm:gap-5 lg:gap-8">
-            <figure className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] border border-[#f5d4c5]/20 bg-[#7a2431] shadow-[0_20px_48px_rgba(27,0,5,0.28)] -rotate-3">
-              <div role="img" aria-label="Reserved for a new artisan portrait" className="absolute inset-2 rounded-[0.95rem] border border-dashed border-[#f5d4c5]/25 bg-[radial-gradient(circle_at_35%_25%,rgba(255,240,226,0.08),transparent_35%)] sm:inset-3" />
-            </figure>
-            <figure className="relative aspect-[4/5] translate-y-3 overflow-hidden rounded-[1.35rem] border border-[#f5d4c5]/20 bg-[#7a2431] shadow-[0_20px_48px_rgba(27,0,5,0.28)] rotate-3 sm:translate-y-4">
-              <div role="img" aria-label="Reserved for a new artisan portrait" className="absolute inset-2 rounded-[0.95rem] border border-dashed border-[#f5d4c5]/25 bg-[radial-gradient(circle_at_35%_25%,rgba(255,240,226,0.08),transparent_35%)] sm:inset-3" />
-            </figure>
-            <figure className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] border border-[#f5d4c5]/20 bg-[#7a2431] shadow-[0_20px_48px_rgba(27,0,5,0.28)] -rotate-2">
-              <div role="img" aria-label="Reserved for a new artisan portrait" className="absolute inset-2 rounded-[0.95rem] border border-dashed border-[#f5d4c5]/25 bg-[radial-gradient(circle_at_35%_25%,rgba(255,240,226,0.08),transparent_35%)] sm:inset-3" />
-            </figure>
+          <div className="grid grid-cols-2 items-center gap-3 py-3 sm:grid-cols-4 sm:gap-4 lg:gap-5">
+            {artisanProfiles.map((artisan) => (
+              <figure
+                key={artisan.name}
+                className={`group relative aspect-[4/5] overflow-hidden rounded-[1.35rem] border border-[#f5d4c5]/30 bg-[#7a2431] shadow-[0_20px_48px_rgba(27,0,5,0.28)] transition-transform duration-500 hover:translate-y-0 hover:rotate-0 ${artisan.cardStyle}`}
+              >
+                <Image
+                  src={artisan.image}
+                  alt={`${artisan.name}, ${artisan.role} at KatranKaari`}
+                  fill
+                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none ${artisan.position}`}
+                  sizes="(min-width: 1024px) 16vw, (min-width: 640px) 22vw, 44vw"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#31050d]/95 via-[#3f0912]/75 to-transparent px-3 pb-3 pt-10 text-[#fff8ed] sm:px-3.5 sm:pb-3.5">
+                  <span className="block text-[0.72rem] font-bold leading-tight sm:text-xs lg:text-sm">{artisan.name}</span>
+                  <span className="mt-1 block text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-[#f4c8b6] sm:text-[0.58rem]">{artisan.role}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </Container>
         <ArtisanStitchPath className="pointer-events-none absolute inset-0 z-[5] h-full w-full text-[#f3bda5]/45" />
