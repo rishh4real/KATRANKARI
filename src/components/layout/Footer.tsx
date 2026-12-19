@@ -9,38 +9,38 @@ import { HomeFooterBackdrop } from "./HomeFooterBackdrop";
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-[#4A0613] bg-[#580716] text-[#F8EBDC]">
+    <footer className="relative isolate overflow-hidden border-t border-[#EADAC7] bg-[#FAF4E9] text-[#4D101D]">
       <Suspense fallback={null}>
         <HomeFooterBackdrop />
       </Suspense>
 
       <Container className="relative z-10 py-7 sm:py-12 lg:py-14">
-        <div className="flex flex-col gap-4 border-b border-dashed border-[#C69288]/65 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pb-8">
+        <div className="flex flex-col gap-4 border-b border-dashed border-[#B7827D]/45 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pb-8">
           <div>
-            <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#E0BFC0]">Made from what remains</p>
+            <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#7A5A55]">Made from what remains</p>
             <Link href="/" aria-label="KatranKaari home" className="mt-3 inline-flex">
               <Image
                 src="/katrankaari/katrankaari-logo-black.png"
                 alt="KatranKaari — Re-imagining textile waste"
                 width={499}
                 height={118}
-                className="h-auto w-[min(21rem,75vw)] invert"
+                className="h-auto w-[min(21rem,75vw)]"
               />
             </Link>
           </div>
-          <Link href="/contact" className="group inline-flex min-h-10 items-center gap-2 self-start border-b border-[#F2E2D7] pb-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[#F8EBDC] transition-colors hover:text-[#E0BFC0] sm:self-auto">
+          <Link href="/contact" className="group inline-flex min-h-10 items-center gap-2 self-start border-b border-[#681426] pb-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[#4D101D] transition-colors hover:text-[#681426] sm:self-auto">
             Start a conversation <ArrowUpRight aria-hidden="true" size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-x-5 gap-y-7 pt-6 sm:grid-cols-2 sm:gap-9 sm:pt-8 lg:grid-cols-[1.35fr_0.75fr_0.9fr_1.15fr] lg:gap-10">
           <div className="col-span-2 sm:col-span-1">
-            <p className="max-w-xs text-sm leading-6 text-[#E0BFC0]">Thoughtfully designed, functional pieces made from upcycled textile waste.</p>
+            <p className="max-w-xs text-sm leading-6 text-[#6F5D56]">Thoughtfully designed, functional pieces made from upcycled textile waste.</p>
             <div className="mt-5 flex items-center gap-3">
-              <a href={siteConfig.social.instagramUrl} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-[6px] border border-[#C69288] text-[#F8EBDC] transition-colors hover:bg-[#F5E7D6] hover:text-[#58111D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EBDC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#580716]" aria-label="Follow KatranKaari on Instagram">
+              <a href={siteConfig.social.instagramUrl} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-[6px] border border-[#B7827D] text-[#4D101D] transition-colors hover:bg-[#681426] hover:text-[#FAF4E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#681426] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF4E9]" aria-label="Follow KatranKaari on Instagram">
                 <Instagram aria-hidden="true" size={18} />
               </a>
-              <a href={`mailto:${siteConfig.contact.email}`} className="grid size-9 place-items-center rounded-[6px] border border-[#C69288] text-[#F8EBDC] transition-colors hover:bg-[#F5E7D6] hover:text-[#58111D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EBDC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#580716]" aria-label="Email KatranKaari">
+              <a href={`mailto:${siteConfig.contact.email}`} className="grid size-9 place-items-center rounded-[6px] border border-[#B7827D] text-[#4D101D] transition-colors hover:bg-[#681426] hover:text-[#FAF4E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#681426] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF4E9]" aria-label="Email KatranKaari">
                 <Mail aria-hidden="true" size={18} />
               </a>
             </div>
@@ -48,11 +48,11 @@ export function Footer() {
 
           {footerNavigation.map((group) => (
             <div key={group.heading}>
-              <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#F2E2D7]">{group.heading}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#E0BFC0]">
+              <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#4D101D]">{group.heading}</h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#6F5D56]">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link className="transition-colors hover:text-[#F8EBDC] hover:underline" href={link.href}>{link.label}</Link>
+                    <Link className="transition-colors hover:text-[#681426] hover:underline" href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -60,20 +60,20 @@ export function Footer() {
           ))}
 
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#F2E2D7]">Get in touch</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-5 text-[#E0BFC0]">
-              <li><a className="flex items-start gap-2 transition-colors hover:text-[#F8EBDC] hover:underline" href={siteConfig.contact.phoneHref}><Phone className="mt-0.5 shrink-0" aria-hidden="true" size={15} />{siteConfig.contact.phoneDisplay}</a></li>
-              <li><a className="flex items-start gap-2 break-all transition-colors hover:text-[#F8EBDC] hover:underline" href={`mailto:${siteConfig.contact.email}`}><Mail className="mt-0.5 shrink-0" aria-hidden="true" size={15} />{siteConfig.contact.email}</a></li>
+            <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#4D101D]">Get in touch</h3>
+            <ul className="mt-4 space-y-3 text-sm leading-5 text-[#6F5D56]">
+              <li><a className="flex items-start gap-2 transition-colors hover:text-[#681426] hover:underline" href={siteConfig.contact.phoneHref}><Phone className="mt-0.5 shrink-0" aria-hidden="true" size={15} />{siteConfig.contact.phoneDisplay}</a></li>
+              <li><a className="flex items-start gap-2 break-all transition-colors hover:text-[#681426] hover:underline" href={`mailto:${siteConfig.contact.email}`}><Mail className="mt-0.5 shrink-0" aria-hidden="true" size={15} />{siteConfig.contact.email}</a></li>
               <li className="flex items-start gap-2"><MapPin className="mt-0.5 shrink-0" aria-hidden="true" size={15} />{siteConfig.contact.address}</li>
             </ul>
           </div>
         </div>
       </Container>
 
-      <div className="relative z-10 border-t border-[#C69288]/45">
-        <Container className="flex flex-col gap-3 py-4 text-xs text-[#E0BFC0] sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative z-10 border-t border-[#C9B6A2]/65">
+        <Container className="flex flex-col gap-3 py-4 text-xs text-[#6F5D56] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} KatranKaari. All rights reserved.</span>
-          <span className="flex items-center gap-2 text-[#F2E2D7]"><span className="w-7 border-t border-dashed border-[#C69288]" aria-hidden="true" /> Reimagining textile waste</span>
+          <span className="flex items-center gap-2 text-[#4D101D]"><span className="w-7 border-t border-dashed border-[#B7827D]" aria-hidden="true" /> Reimagining textile waste</span>
         </Container>
       </div>
     </footer>
