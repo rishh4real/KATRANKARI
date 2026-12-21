@@ -56,7 +56,7 @@ export function HomeFooterBackdrop() {
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(183,143,115,0.48)_0%,rgba(119,82,70,0.58)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(206,173,139,0.72)_0%,rgba(184,145,119,0.78)_100%)]" />
       </div>
     </>
   );
