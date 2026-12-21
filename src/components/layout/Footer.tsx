@@ -14,7 +14,7 @@ export function Footer() {
         <HomeFooterBackdrop />
       </Suspense>
 
-      <Container className="relative z-10 bg-[#FAF4E9]/90 py-7 backdrop-blur-[2px] sm:py-12 lg:py-14">
+      <Container className="relative z-10 py-7 sm:py-12 lg:py-14">
         <div className="flex flex-col gap-4 border-b border-dashed border-[#9A755E]/60 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pb-8">
           <div>
             <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-[#4D101D]">Made from what remains</p>
@@ -70,7 +70,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="relative z-10 border-t border-[#9A755E]/55 bg-[#FAF4E9]/90 backdrop-blur-[2px]">
+      <div className="relative z-10 border-t border-[#9A755E]/55">
         <Container className="flex flex-col gap-3 py-4 text-xs font-medium text-[#54242A] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} KatranKaari. All rights reserved.</span>
           <span className="flex items-center gap-2 text-[#260B0E]"><span className="w-7 border-t border-dashed border-[#54242A]" aria-hidden="true" /> Reimagining textile waste</span>
