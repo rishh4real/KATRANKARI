@@ -9,7 +9,7 @@ import { HomeFooterBackdrop } from "./HomeFooterBackdrop";
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-[#4A0613] bg-[#580716] text-[#F8EBDC]">
+    <footer className="relative isolate overflow-hidden border-t border-[#79544E] bg-[#8A655D] text-[#F8EBDC]">
       <Suspense fallback={null}>
         <HomeFooterBackdrop />
       </Suspense>
@@ -37,10 +37,10 @@ export function Footer() {
           <div className="col-span-2 sm:col-span-1">
             <p className="max-w-xs text-sm leading-6 text-[#E0BFC0]">Thoughtfully designed, functional pieces made from upcycled textile waste.</p>
             <div className="mt-5 flex items-center gap-3">
-              <a href={siteConfig.social.instagramUrl} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-[6px] border border-[#C69288] text-[#F8EBDC] transition-colors hover:bg-[#F5E7D6] hover:text-[#58111D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EBDC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#580716]" aria-label="Follow KatranKaari on Instagram">
+              <a href={siteConfig.social.instagramUrl} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-[6px] border border-[#C69288] text-[#F8EBDC] transition-colors hover:bg-[#F5E7D6] hover:text-[#58111D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EBDC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#8A655D]" aria-label="Follow KatranKaari on Instagram">
                 <Instagram aria-hidden="true" size={18} />
               </a>
-              <a href={`mailto:${siteConfig.contact.email}`} className="grid size-9 place-items-center rounded-[6px] border border-[#C69288] text-[#F8EBDC] transition-colors hover:bg-[#F5E7D6] hover:text-[#58111D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EBDC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#580716]" aria-label="Email KatranKaari">
+              <a href={`mailto:${siteConfig.contact.email}`} className="grid size-9 place-items-center rounded-[6px] border border-[#C69288] text-[#F8EBDC] transition-colors hover:bg-[#F5E7D6] hover:text-[#58111D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8EBDC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#8A655D]" aria-label="Email KatranKaari">
                 <Mail aria-hidden="true" size={18} />
               </a>
             </div>
